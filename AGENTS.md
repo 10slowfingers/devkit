@@ -137,21 +137,27 @@ Always consult these before making architectural or UI decisions:
 - `docs/DESIGN.md` — Dark engineering UI tokens, component catalog, ASCII wireframes for all 11 screens, interaction rules, keyboard shortcuts, WCAG 2.2 AA & TR/EN i18n rules.
 - `docs/mimari-analiz-ve-degisiklikler.md` — Rationale behind v1 → v2 architectural decisions.
 
-### 5.2 Local Environment & Toolchain
+### 5.2 Required Toolchain & Cross-Platform Prerequisites
 
-Use the tools installed on this machine consistently — do not introduce conflicting package managers:
+Team members work across **Linux**, **macOS**, and **Windows 11 (WSL2)**. Use the tools below consistently — do not introduce conflicting package managers:
 
-| Tool | Purpose in DevKit | Usage Rule |
-| --- | --- | --- |
-| **`pnpm`** | JS/TS workspaces (`apps/web`, `packages/event-schema`) | Always use `pnpm` (`pnpm install`, `pnpm test`, `pnpm typecheck`). Never use `npm` or `yarn`. |
-| **`uv`** | Python dependency & venv management (`services/api`, `services/voice-agent`, `services/grader`) | Always use `uv` (`uv sync`, `uv add`, `uv run pytest`, `uv run ruff`). Never use raw `pip` or manual venvs. |
-| **`bru` (Bruno CLI)** | API contract & integration testing | Store collections under `tests/bruno/` (version-controlled `.bru` files). Run automated API tests via CLI (`bru run ... --env local`), not ad-hoc `curl` scripts. |
-| **`go`** | Sandbox Gateway & Orchestrator (`services/sandbox-orch`) | Always run `go test ./...` and `go vet ./...` locally before finishing changes. |
-| **`docker` & `docker compose`** | Local infra (PostgreSQL, Redis, MinIO, LiveKit) & sandbox builds | Keep local services reproducible via `docker compose`. |
-| **`runsc` (gVisor)** | Isolated Coding & hidden-test sandbox runtime | Always run candidate and hidden-test containers with `--runtime=runsc` and `--network=none`. Never fall back to unisolated `runc`. |
-| **`gh` (GitHub CLI)** | Issues, pull requests, CI status | Use `gh pr`, `gh issue`, `gh run` for GitHub workflows. |
+| Tool | Scope / Who Needs It | Min Version | Usage Rule |
+| --- | --- | --- | --- |
+| **`pnpm` / `pnx`** | All (`apps/web`, `packages/event-schema`) | 10+ (Node 22+) | Always use `pnpm` (`pnpm install`, `pnpm test`, `pnpm typecheck`) and `pnx` (instead of `npx`; `pnpm dlx` on older pnpm). Never use `npm`, `npx`, or `yarn`. |
+| **`uv`** | Backend/AI (`services/api`, `services/voice-agent`, `services/grader`) | 0.5+ (Python 3.12+) | Always use `uv` (`uv sync`, `uv add`, `uv run pytest`, `uv run ruff`). Never use raw `pip` or manual venvs. |
+| **`bru` (Bruno CLI)** | API & Integration Testing | 2+ | Store collections under `tests/bruno/` (version-controlled `.bru` files). Run automated API tests via CLI (`bru run ... --env local`), not ad-hoc `curl` scripts. |
+| **`docker` & `docker compose`** | All (local Postgres, Redis, MinIO, LiveKit) | Docker 24+ / Compose v2 | Keep local services reproducible via `docker compose`. On Windows 11, run inside **WSL2**. |
+| **`gh` (GitHub CLI)** | All (PRs, issues, CI checks) | 2.40+ | Use `gh pr`, `gh issue`, `gh run` for GitHub workflows. |
+| **`go`** | `services/sandbox-orch` contributors | 1.23+ | Always run `go test ./...` and `go vet ./...` locally before finishing changes. |
+| **`runsc` (gVisor)** | `services/sandbox-orch` runtime (Linux native / WSL2 Linux Docker) | Latest release | Default runtime is always `--runtime=runsc` with `--network=none`. |
+
+**Cross-platform rules (macOS & Windows 11):**
+- **Windows 11:** Always clone and develop inside **WSL2** (e.g. `~/projects/devkit`, never under `/mnt/c/`), to keep file watching fast, line endings LF (`.gitattributes`), and Docker/gVisor compatible.
+- **gVisor (`runsc`) portability:** `runsc` requires a Linux kernel. Production, CI, and Linux/WSL2-Engine hosts MUST default to `--runtime=runsc` + `--network=none`. Because macOS and Docker Desktop VMs do not ship `runsc` by default, `services/sandbox-orch` may accept an explicit local-only dev override (`SANDBOX_RUNTIME=runc`, never the default, still enforcing `--network=none` and CPU/memory/PID limits, marked with a `ponytail:` comment) so macOS/Windows contributors can run full-stack local tests without weakening production defaults. Full setup instructions per OS are in `README.md`.
 
 ### 5.3 Current Scope: Phase 0 (MVP) First
+
+*(Living section — update this section whenever the team graduates to the next Phase or pulls a feature into scope.)*
 
 Build strictly according to the phased delivery plan (`docs/ARCHITECTURE.md` §17, `docs/devkit-mulakat-proje-dokumani.md` §13):
 
