@@ -1,0 +1,18 @@
+meta {
+  name: 08 Get Report Pending
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/v1/reports/{{sessionId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 202 grading while report is pending", function() {
+    expect(res.getStatus()).to.equal(202);
+    expect(res.getBody().status).to.equal("grading");
+  });
+}
