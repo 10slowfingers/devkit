@@ -1,0 +1,40 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Node / pnpm / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Go
+bin/
+*.test
+*.out
+
+# Docker / local volumes
+.data/
+tmp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
