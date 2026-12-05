@@ -18,7 +18,7 @@ from devkit_api.models import (
     SessionRecord,
     SessionStatusResponse,
 )
-from devkit_api.sandbox_client import LocalStubSandboxClient, SandboxClient
+from devkit_api.sandbox_client import GrpcSandboxClient, LocalStubSandboxClient, SandboxClient
 from devkit_api.scenarios import load_scenarios
 from devkit_api.store import (
     DEFAULT_PERSONAL_ORG_ID,
@@ -56,7 +56,10 @@ def create_app(
             else RedisEventStream(cfg.redis_url, schema)
         )
     if sandbox_client is None:
-        sandbox_client = LocalStubSandboxClient(cfg.gateway_wss_url)
+        if cfg.sandbox_orch_addr and not cfg.in_memory_store:
+            sandbox_client = GrpcSandboxClient(cfg.sandbox_orch_addr)
+        else:
+            sandbox_client = LocalStubSandboxClient(cfg.gateway_wss_url)
 
     scenarios = load_scenarios(cfg.scenarios_dir)
     app = FastAPI(title="DevKit Control Plane API", version="0.1.0")

@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     api_jwt_secret: str = "dev_api_jwt_secret_at_least_32_chars"
     gateway_jwt_secret: str = "dev_gateway_jwt_secret_at_least_32_chars"
     gateway_wss_url: str = "ws://localhost:8090"
+    sandbox_orch_addr: str = ""
 
     scenarios_dir: Path = _default_scenarios_dir()
     event_schema_path: Path = _default_schema_path()
