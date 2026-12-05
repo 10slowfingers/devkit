@@ -1,0 +1,49 @@
+id: behavioral-v1
+version: "1.0.0"
+mode: behavioral
+dimensions:
+  - key: problem_decomposition
+    label:
+      tr: Bağlam & Problem Çerçeveleme (Situation / Task)
+      en: Context & Problem Framing (Situation / Task)
+    weight: 0.20
+    anchors:
+      1: Bağlamı ve kendi rolünü belirsiz anlatır.
+      3: Projenin kısıtlarını ve kendi sorumluluğunu net ifade eder.
+      5: Teknik, organizasyonel ve zaman baskısı kısıtlarını berrak biçimde çerçeveler.
+  - key: implementation_quality
+    label:
+      tr: Bireysel Teknik Katkı & Uygulama (Action)
+      en: Individual Technical Ownership & Execution (Action)
+    weight: 0.25
+    anchors:
+      1: Ekip adına konuşur ("biz yaptık"), bireysel katkısı anlaşılmaz.
+      3: Aldığı somut teknik kararları ve attığı adımları açıklar.
+      5: Mimari/kod düzeyindeki somut katkısını, liderliğini ve icrasını net kanıtlar.
+  - key: tradeoffs_scalability
+    label:
+      tr: Mimari Karar, Teknik Borç & Trade-off Muhakemesi
+      en: Architectural Decisions, Tech Debt & Trade-offs
+    weight: 0.20
+    anchors:
+      1: Alternatifleri ve kararın bedelini düşünmemiştir.
+      3: Seçilen ve elenen alternatifler arasındaki temel takası açıklar.
+      5: Uzun vadeli teknik borcu ve sistem etkisini objektif verilerle değerlendirir.
+  - key: debugging_rca
+    label:
+      tr: Kriz / Çatışma Çözümü & Öğrenme (Result)
+      en: Incident / Conflict Resolution & Retrospection (Result)
+    weight: 0.20
+    anchors:
+      1: Sonucu veya öğrenilen dersi somutlaştıramaz.
+      3: Ölçülebilir sonucu paylaşır ve geriye dönük iyileştirmeyi belirtir.
+      5: Net metriklerle sonucu ve benzer sorunları önleyen kalıcı mekanizmayı anlatır.
+  - key: communication_hints
+    label:
+      tr: İletişim Netliği, Şeffaflık & Takip Yanıtları
+      en: Communication Clarity, Candor & Follow-up Depth
+    weight: 0.15
+    anchors:
+      1: Yüzeysel yanıtlar verir, derinleştirici sorularda savunmaya geçer.
+      3: Yapılandırılmış yanıt verir ve takip sorularında detay sağlar.
+      5: STAR yapısını doğal taşır, hatalarını şeffafça paylaşır ve net iletişim kurar.

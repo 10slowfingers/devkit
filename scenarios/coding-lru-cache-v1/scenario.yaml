@@ -1,0 +1,41 @@
+id: coding-lru-cache-v1
+version: "1.0.0"
+mode: coding
+title:
+  tr: "O(1) LRU Cache Tasarımı ve Sınır Durumları"
+  en: "O(1) LRU Cache Design & Edge Cases"
+languages: [tr, en]
+code_languages: [python, typescript]
+level: senior
+duration_minutes: 45
+summary:
+  tr: "Sabit kapasiteli bir bellek içi LRU (Least Recently Used) önbelleği O(1) get ve put karmaşıklığıyla gerçekleyin."
+  en: "Implement a fixed-capacity in-memory LRU (Least Recently Used) cache with O(1) get and put time complexity."
+persona:
+  role: "Staff Backend Engineer"
+  tone: "calm_analytical"
+infrastructure:
+  isolation: "gvisor"
+  max_ready_seconds: 3
+hint_ladder:
+  - level: 1
+    trigger:
+      after_minutes: 8
+      unless_any:
+        - code_matches: "class .*Node|OrderedDict|Map"
+    nudge: "O(1) erişim ve sıra güncellemesini birlikte tutmak için tek bir veri yapısı yeterli olur mu?"
+  - level: 2
+    trigger:
+      after_minutes: 16
+      unless_any:
+        - test_run_failed_count_gte: 1
+        - code_matches: "capacity <= 0|capacity < 1"
+    nudge: "Kapasite sıfır ya da mevcut anahtar güncellendiğinde kapasite sınırının nasıl davranması gerektiğini düşündün mü?"
+  - level: 3
+    trigger:
+      after_minutes: 25
+      unless_any:
+        - test_run_passed_all: true
+    nudge: "Çift yönlü bağlı listede düğümü başa taşırken veya en eski düğümü çıkarırken hem sözlükten hem listeden aynı anda güncellemeyi kontrol edebilirsin."
+rubric_ref: "coding-v1"
+reference_solution_ref: "solutions/coding-lru-cache-v1.md"

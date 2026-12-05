@@ -1,0 +1,29 @@
+id: behavioral-tech-lead-v1
+version: "1.0.0"
+mode: behavioral
+title:
+  tr: "Teknik Liderlik, Mimari Çatışma & Teknik Borç"
+  en: "Technical Leadership, Architectural Conflict & Tech Debt"
+languages: [tr, en]
+level: senior
+duration_minutes: 30
+summary:
+  tr: "STAR çerçevesinde karmaşık bir üretim kararını, ekip içi teknik anlaşmazlığı ve teknik borç yönetimini tartışın."
+  en: "Walk through a high-stakes technical decision, engineering disagreement, and tech-debt trade-off using STAR."
+persona:
+  role: "Engineering Manager / Bar Raiser"
+  tone: "structured_probing"
+hint_ladder:
+  - level: 1
+    trigger:
+      after_minutes: 8
+      unless_any:
+        - transcript_mentions_star: "action"
+    nudge: "Ekibin genel sürecinden ziyade bu kararda tam olarak senin bireysel katkın neydi?"
+  - level: 2
+    trigger:
+      after_minutes: 16
+      unless_any:
+        - transcript_mentions_star: "result"
+    nudge: "Bu kararın 6 ay sonraki ölçülebilir etkisini ve ödediğiniz teknik borcu paylaşabilir misin?"
+rubric_ref: "behavioral-v1"
