@@ -1,0 +1,27 @@
+meta {
+  name: 06 Post Server Event Forbidden
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/sessions/{{sessionId}}/events
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "test_run",
+    "payload": {
+      "passed": 99,
+      "failed": 0
+    }
+  }
+}
+
+tests {
+  test("rejects server-authoritative test_run from client with 403", function() {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

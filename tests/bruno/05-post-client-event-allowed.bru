@@ -1,0 +1,31 @@
+meta {
+  name: 05 Post Client Event Allowed
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/sessions/{{sessionId}}/events
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "proctoring_flag",
+    "client_ts_ms": 1796452841000,
+    "payload": {
+      "kind": "tab_blur"
+    }
+  }
+}
+
+tests {
+  test("accepts client proctoring_flag and assigns server seq", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.seq).to.be.at.least(2);
+    expect(body.server_ts_ms).to.be.a("number");
+    expect(body.persisted).to.equal(true);
+  });
+}

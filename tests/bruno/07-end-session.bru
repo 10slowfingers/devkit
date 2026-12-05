@@ -1,0 +1,20 @@
+meta {
+  name: 07 End Session
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/v1/sessions/{{sessionId}}/end
+  body: none
+  auth: none
+}
+
+tests {
+  test("transitions active session to grading and enqueues job", function() {
+    expect(res.getStatus()).to.equal(202);
+    const body = res.getBody();
+    expect(body.status).to.equal("grading");
+    expect(body.job_id).to.be.a("string").and.not.empty;
+  });
+}

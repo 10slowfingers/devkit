@@ -1,0 +1,36 @@
+meta {
+  name: 03 Create Session
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "scenario_version_id": "coding-lru-cache-v1",
+    "mode": "coding",
+    "language": "tr"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setEnvVar("sessionId", res.getBody().session_id);
+  }
+}
+
+tests {
+  test("creates active coding session with livekit and gateway tokens", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.session_id).to.be.a("string").and.not.empty;
+    expect(body.status).to.equal("active");
+    expect(body.livekit_token).to.be.a("string").and.not.empty;
+    expect(body.gateway_token).to.be.a("string").and.not.empty;
+  });
+}
