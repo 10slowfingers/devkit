@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://devkit.local/schemas/event-envelope.schema.json",
+  "title": "DevKit Session Event Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["session_id", "seq", "server_ts_ms", "source", "type", "payload"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "server_ts_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "client_ts_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source": {
+      "type": "string",
+      "enum": ["client", "sandbox", "agent", "system"]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "code_diff",
+        "code_snapshot",
+        "test_run",
+        "terminal_cmd",
+        "diagram_diff",
+        "activity",
+        "proctoring_flag",
+        "transcript",
+        "hint_used",
+        "session_state"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}
